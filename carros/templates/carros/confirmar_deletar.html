@@ -1,0 +1,32 @@
+{% extends 'carros/base.html' %}
+
+{% block title %}Confirmar Exclusão - Sistema de Cadastro{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header bg-danger text-white">
+        <h3 class="mb-0"><i class="bi bi-exclamation-triangle"></i> Confirmar Exclusão</h3>
+    </div>
+    <div class="card-body">
+        <p class="lead">Tem certeza que deseja deletar o seguinte carro?</p>
+        <div class="alert alert-warning">
+            <strong>Marca:</strong> {{ carro.marca }}<br>
+            <strong>Modelo:</strong> {{ carro.modelo }}<br>
+            <strong>Ano:</strong> {{ carro.ano }}<br>
+            <strong>Placa:</strong> {{ carro.placa }}
+        </div>
+        <p class="text-danger"><strong>Atenção:</strong> Esta ação não pode ser desfeita!</p>
+        
+        <form method="post" class="mt-4">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-danger">
+                <i class="bi bi-trash"></i> Sim, Deletar
+            </button>
+            <a href="{% url 'detalhe_carro' carro.pk %}" class="btn btn-secondary">
+                <i class="bi bi-x-circle"></i> Cancelar
+            </a>
+        </form>
+    </div>
+</div>
+{% endblock %}
+

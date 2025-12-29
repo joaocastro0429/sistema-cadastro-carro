@@ -1,0 +1,8 @@
+from django.apps import AppConfig
+
+
+class CarrosConfig(AppConfig):
+    default_auto_field = 'django.db.models.BigAutoField'
+    name = 'carros'
+    verbose_name = 'Carros'
+

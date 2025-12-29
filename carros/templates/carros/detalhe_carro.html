@@ -1,0 +1,55 @@
+{% extends 'carros/base.html' %}
+
+{% block title %}Detalhes do Carro - Sistema de Cadastro{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header bg-primary text-white">
+        <h3 class="mb-0"><i class="bi bi-car-front-fill"></i> Detalhes do Carro</h3>
+    </div>
+    <div class="card-body">
+        <div class="row mb-3">
+            <div class="col-md-6">
+                <h5>Informações Básicas</h5>
+                <hr>
+                <p><strong>Marca:</strong> {{ carro.marca }}</p>
+                <p><strong>Modelo:</strong> {{ carro.modelo }}</p>
+                <p><strong>Ano:</strong> {{ carro.ano }}</p>
+                <p><strong>Cor:</strong> {{ carro.cor }}</p>
+            </div>
+            <div class="col-md-6">
+                <h5>Documentação</h5>
+                <hr>
+                <p><strong>Placa:</strong> {{ carro.placa }}</p>
+                <p><strong>Chassi:</strong> {{ carro.chassi }}</p>
+            </div>
+        </div>
+        <div class="row mb-3">
+            <div class="col-md-6">
+                <h5>Especificações</h5>
+                <hr>
+                <p><strong>Tipo de Combustível:</strong> {{ carro.get_tipo_combustivel_display }}</p>
+                <p><strong>Valor:</strong> R$ {{ carro.valor|floatformat:2 }}</p>
+            </div>
+            <div class="col-md-6">
+                <h5>Datas</h5>
+                <hr>
+                <p><strong>Data de Cadastro:</strong> {{ carro.data_cadastro|date:"d/m/Y H:i" }}</p>
+                <p><strong>Última Atualização:</strong> {{ carro.data_atualizacao|date:"d/m/Y H:i" }}</p>
+            </div>
+        </div>
+    </div>
+    <div class="card-footer">
+        <a href="{% url 'lista_carros' %}" class="btn btn-secondary">
+            <i class="bi bi-arrow-left"></i> Voltar para Lista
+        </a>
+        <a href="{% url 'editar_carro' carro.pk %}" class="btn btn-warning">
+            <i class="bi bi-pencil"></i> Editar
+        </a>
+        <a href="{% url 'deletar_carro' carro.pk %}" class="btn btn-danger">
+            <i class="bi bi-trash"></i> Deletar
+        </a>
+    </div>
+</div>
+{% endblock %}
+
